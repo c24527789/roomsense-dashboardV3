@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+settings.json
+readings.db*
+powerbi_data.csv
+powerbi_data.tmp
+arduino/roomsense_arduino1111/roomsense_arduino1111.ino
