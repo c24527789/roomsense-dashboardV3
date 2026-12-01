@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoomSense | Smart Room Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</head>
+<body data-capacity="{{ capacity }}" data-simulate="{{ '1' if simulate else '0' }}">
+  <header class="topbar"><div class="brand"><span class="brand-icon">RS</span><div><strong>RoomSense</strong><small>IoT ROOM MONITORING</small></div></div><span id="status" class="status">Connecting…</span></header>
+  <main>
+    <section class="intro"><div><p class="eyebrow">LIVE MONITORING</p><h1>Room overview</h1><p class="muted">Arduino Nano ESP32 · Occupancy and environment</p></div><div class="actions"><label for="source">Data source</label><select id="source"><option value="device">Arduino (real)</option><option value="simulation">Simulation</option></select><a id="download" class="button" href="/api/sensors/export.csv?source=device">Download CSV</a></div></section>
+    <div id="notice" role="status" class="notice">Waiting for a sensor reading.</div>
+    <section class="cards" aria-label="Current sensor readings">
+      <article class="card occupancy"><p>Room occupancy</p><div class="value"><span id="occupancy">—</span><small> / {{ capacity }} people</small></div><div class="capacity-track"><div id="capacity-bar"></div></div><p id="capacity-text" class="muted">No reading</p></article>
+      <article class="card"><p>Temperature</p><div class="value"><span id="temperature">—</span><small> °C</small></div><p class="muted">DHT11 sensor</p></article>
+      <article class="card"><p>Humidity</p><div class="value"><span id="humidity">—</span><small> %</small></div><p class="muted">DHT11 sensor</p></article>
+      <article class="card"><p>Room lights</p><div class="value small" id="lights">—</div><p class="muted">Not measured by current Arduino</p></article>
+    </section>
+    <section class="section-title"><div><h2>Sensor history</h2><p class="muted">Latest 60 readings · automatically refreshed every 5 seconds</p></div><span class="muted" id="updated">Last reading: —</span></section>
+    <section class="charts">
+      <article class="card chart"><h3>Occupancy</h3><div id="occupancy-chart" class="plot"></div></article>
+      <article class="card chart"><h3>Temperature (°C)</h3><div id="temperature-chart" class="plot"></div></article>
+      <article class="card chart"><h3>Humidity (%)</h3><div id="humidity-chart" class="plot"></div></article>
+    </section>
+    <section class="card history"><h2>Recent activity</h2><p class="muted">Entry, exit, startup and periodic sensor updates</p><div class="table-scroll"><table><thead><tr><th>Time</th><th>Event</th><th>Occupancy</th><th>Temperature</th><th>Humidity</th></tr></thead><tbody id="events"><tr><td colspan="5">No readings yet.</td></tr></tbody></table></div></section>
+    <section class="card powerbi"><div><h2>Power BI analytics</h2><p class="muted">Connect Power BI to the CSV export for historical reporting.</p></div><a id="powerbi-link" class="button secondary" href="/api/sensors/export.csv?source=device">Export Power BI data</a></section>
+    <footer>RoomSense · Arduino Nano ESP32 → Flask → SQLite → Dashboard / Power BI</footer>
+  </main>
+</body>
+</html>
