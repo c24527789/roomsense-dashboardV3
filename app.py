@@ -17,7 +17,7 @@ DB = BASE / 'readings.db'
 app = Flask(__name__)
 
 # Local configuration. Environment variables override settings.json.
-settings_file = BASE / 'settings.json'-
+settings_file = BASE / 'settings.json'
 settings = json.loads(settings_file.read_text()) if settings_file.exists() else {}
 API_KEY = os.environ.get('ROOMSENSE_API_KEY', settings.get('api_key_444', ''))
 SIMULATE = os.environ.get('ROOMSENSE_SIMULATE', '1' if settings.get('simulate') else '0') == '1'
@@ -201,4 +201,8 @@ if __name__ == '__main__':
     if SIMULATE:
         threading.Thread(target=simulator, daemon=True).start()
     print('RoomSense running on port 5000. Simulation:', SIMULATE)
-    app.run(host='0.0.0.0', port=5000, debug=False)
+    app.run(
+    host='0.0.0.0',
+    port=int(os.environ.get('PORT', 5000)),
+    debug=False
+    )
